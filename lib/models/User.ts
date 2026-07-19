@@ -1,6 +1,7 @@
 /**
  * @fileoverview User Mongoose schema and model.
  * Stores FIFA World Cup 2026 platform users with their persona selection.
+ * Supports both Google OAuth and email/password credentials.
  */
 
 import mongoose, { Schema, Document, Model } from "mongoose";
@@ -11,6 +12,7 @@ export interface IUser extends Document {
   name: string;
   image?: string;
   provider: "google" | "credentials";
+  password?: string; // hashed — only for credentials provider
   persona: "fan" | "organizer" | "volunteer" | "staff";
   preferredLanguage: string;
   createdAt: Date;
@@ -35,12 +37,18 @@ const UserSchema = new Schema<IUser>(
     },
     image: {
       type: String,
-      default: null,
+      default: undefined,
     },
     provider: {
       type: String,
       enum: ["google", "credentials"],
-      default: "google",
+      default: "credentials",
+    },
+    /** Bcrypt-hashed password — only set for credentials provider */
+    password: {
+      type: String,
+      default: undefined,
+      select: false, // never returned by default — must be explicitly requested
     },
     persona: {
       type: String,

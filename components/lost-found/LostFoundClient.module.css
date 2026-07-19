@@ -1,0 +1,88 @@
+.page { min-height:100vh; background:var(--bg-primary); }
+.body { max-width:1100px; margin:0 auto; padding:0 24px 48px; }
+
+.header { padding:32px 0 24px; }
+.title { font-size:1.6rem; font-weight:800; display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+.subtitle { font-size:0.85rem; color:var(--text-secondary); }
+
+/* Tabs */
+.tabs { display:flex; gap:8px; margin-bottom:24px; }
+.tab {
+  display:flex; align-items:center; gap:8px; padding:10px 20px;
+  border-radius:var(--radius-sm); font-size:0.875rem; font-weight:600;
+  background:var(--bg-card); border:1px solid var(--border); color:var(--text-secondary);
+  cursor:pointer; font-family:inherit; transition:all 0.2s;
+}
+.tab:hover { color:var(--text-primary); }
+.tabActive { color:var(--primary); border-color:rgba(0,212,170,0.4); background:rgba(0,212,170,0.06); }
+
+/* Search panel */
+.searchPanel { display:flex; flex-direction:column; gap:24px; }
+.searchBox {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:28px; display:flex; flex-direction:column; gap:14px;
+}
+.textarea { resize:vertical; min-height:80px; }
+
+/* Results */
+.results { display:flex; flex-direction:column; gap:16px; }
+.resultsMeta { font-size:0.85rem; color:var(--text-secondary); font-weight:600; }
+.matchGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+
+.matchCard {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:18px; display:flex; flex-direction:column; gap:10px; position:relative;
+  animation:fadeIn 0.3s ease;
+}
+.matchHighlight { border-color:rgba(0,212,170,0.3); box-shadow:0 0 20px rgba(0,212,170,0.06); }
+
+.autoTag {
+  display:inline-flex; align-items:center; gap:5px; font-size:0.7rem; font-weight:700;
+  color:var(--primary); background:rgba(0,212,170,0.1); border:1px solid rgba(0,212,170,0.25);
+  padding:3px 9px; border-radius:999px; width:fit-content;
+}
+.matchTop { display:flex; align-items:center; justify-content:space-between; }
+.catBadge { padding:3px 10px; border-radius:999px; font-size:0.72rem; font-weight:700; text-transform:capitalize; }
+.confBadge { font-size:0.8rem; font-weight:700; }
+.matchDesc { font-size:0.85rem; color:var(--text-primary); line-height:1.5; }
+.matchMeta {
+  display:flex; flex-wrap:wrap; gap:10px; font-size:0.75rem; color:var(--text-muted);
+}
+.matchMeta span { display:flex; align-items:center; gap:4px; }
+
+/* Found pool */
+.foundPool {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:24px;
+}
+.poolTitle { font-size:0.78rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px; }
+.poolGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+.poolItem {
+  display:flex; align-items:center; gap:10px; padding:10px 12px;
+  background:var(--bg-secondary); border:1px solid var(--border); border-radius:var(--radius-sm);
+}
+.poolDot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.poolLabel { font-size:0.82rem; font-weight:600; color:var(--text-primary); }
+.poolLoc { font-size:0.72rem; color:var(--text-muted); display:flex; align-items:center; gap:3px; margin-top:2px; }
+
+/* Report panel */
+.reportPanel {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px;
+  max-width:640px;
+}
+.reportForm { display:flex; flex-direction:column; gap:18px; }
+.field { display:flex; flex-direction:column; gap:6px; }
+.reportNote {
+  display:flex; align-items:flex-start; gap:8px; padding:12px 14px;
+  background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.2);
+  border-radius:var(--radius-sm); font-size:0.8rem; color:var(--text-secondary); line-height:1.5;
+}
+
+/* Success */
+.successMsg {
+  display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; padding:16px;
+}
+.successMsg svg { color:var(--success); }
+.successMsg h3 { font-size:1.2rem; font-weight:700; color:var(--success); }
+.successMsg p { font-size:0.88rem; color:var(--text-secondary); max-width:420px; line-height:1.6; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
