@@ -12,7 +12,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getGroqClient } from "@/lib/groq";
-import clientPromise from "@/lib/mongodb";
+import { connectToDatabase } from "@/lib/mongodb";
 import {
   TEMPLATES,
   LANGUAGES,
@@ -89,17 +89,20 @@ Rules:
 
         // Log translation request to DB (best-effort)
         try {
-          const client = await clientPromise;
-          await client.db("stadiumiq")
-            .collection("announcement_logs")
-            .insertOne({
-              type: "live_translation",
-              originalText: safeText,
-              translatedText: translated,
-              targetLanguage,
-              targetCode,
-              timestamp: new Date(),
-            });
+          const mongoose = await connectToDatabase();
+          const db = mongoose.connection.db;
+          if (db) {
+            await db
+              .collection("announcement_logs")
+              .insertOne({
+                type: "live_translation",
+                originalText: safeText,
+                translatedText: translated,
+                targetLanguage,
+                targetCode,
+                timestamp: new Date(),
+              });
+          }
         } catch { /* DB unavailable — continue */ }
 
         return NextResponse.json({ translated, source: "groq" });
@@ -117,16 +120,19 @@ Rules:
     };
 
     try {
-      const client = await clientPromise;
-      await client.db("stadiumiq")
-        .collection("announcement_logs")
-        .insertOne({
-          type: "played",
-          templateId,
-          languageCode,
-          resolvedText,
-          timestamp: new Date(),
-        });
+      const mongoose = await connectToDatabase();
+      const db = mongoose.connection.db;
+      if (db) {
+        await db
+          .collection("announcement_logs")
+          .insertOne({
+            type: "played",
+            templateId,
+            languageCode,
+            resolvedText,
+            timestamp: new Date(),
+          });
+      }
     } catch { /* DB unavailable */ }
 
     return NextResponse.json({ success: true });

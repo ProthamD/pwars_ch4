@@ -20,7 +20,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { getGroqClient } from "@/lib/groq";
-import clientPromise from "@/lib/mongodb";
+import { connectToDatabase } from "@/lib/mongodb";
 import {
   calculateScore,
   countByImpact,
@@ -40,8 +40,9 @@ export async function GET(request: NextRequest) {
   const route = searchParams.get("route");
 
   try {
-    const client = await clientPromise;
-    const db = client.db("stadiumiq");
+    const mongoose = await connectToDatabase();
+    const db = mongoose.connection.db;
+    if (!db) throw new Error("DB not connected");
     const col = db.collection<AccessibilityReport>("accessibility_reports");
 
     const query = route ? { route } : {};
@@ -157,12 +158,14 @@ Do NOT include any text outside the JSON object. Do NOT use markdown code fences
 
       // Persist to MongoDB (best-effort — don't fail if DB is unavailable)
       try {
-        const client = await clientPromise;
-        const db = client.db("stadiumiq");
-        await db.collection("accessibility_reports").insertOne({
-          ...report,
-          _insertedAt: new Date(),
-        });
+        const mongoose = await connectToDatabase();
+        const db = mongoose.connection.db;
+        if (db) {
+          await db.collection("accessibility_reports").insertOne({
+            ...report,
+            _insertedAt: new Date(),
+          });
+        }
       } catch {
         // DB unavailable — continue without persisting
       }

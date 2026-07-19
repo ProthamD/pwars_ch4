@@ -44,7 +44,7 @@ const SEVERITY_CONFIG = {
   low:      { color: "#22c55e", bg: "rgba(34,197,94,0.1)",  label: "LOW",      Icon: IcoLow      },
 };
 
-const CATEGORY_ICONS: Record<string, JSX.Element> = {
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   crowd: <IcoCrowd/>, safety: <IcoShield/>, transport: <IcoBus/>,
   maintenance: <IcoTool/>, weather: <IcoCloud/>, security: <IcoLock/>, medical: <IcoCross/>,
 };

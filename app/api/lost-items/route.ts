@@ -8,7 +8,7 @@
  * Fully deterministic + unit-testable.
  */
 import { NextRequest, NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { connectToDatabase } from "@/lib/mongodb";
 
 // ─── TF-IDF cosine similarity (no API, deterministic) ────────────────────────
 
@@ -102,14 +102,16 @@ export async function POST(request: NextRequest) {
 
     // Submit lost item report to DB
     try {
-      const client = await clientPromise;
-      const db = client.db("stadiumiq");
-      await db.collection("lost_items").insertOne({
-        description,
-        location,
-        reportedAt: new Date(),
-        status: "searching",
-      });
+      const mongoose = await connectToDatabase();
+      const db = mongoose.connection.db;
+      if (db) {
+        await db.collection("lost_items").insertOne({
+          description,
+          location,
+          reportedAt: new Date(),
+          status: "searching",
+        });
+      }
     } catch {
       // DB unavailable — still return success (graceful degradation)
     }

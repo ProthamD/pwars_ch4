@@ -107,8 +107,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           await connectToDatabase();
           const existingUser = await UserModel.findOne({ email: user.email });
           const { cookies } = await import("next/headers");
-          const cookieStore = cookies();
-          const pendingPersona = cookieStore.get("pendingPersona")?.value;
+          const cookieStore = await cookies();
+          const pendingPersona = cookieStore.get("pendingPersona")?.value as "fan" | "organizer" | "volunteer" | "staff" | undefined;
 
           if (!existingUser) {
             await UserModel.create({
@@ -120,8 +120,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             });
           } else {
             const { cookies } = await import("next/headers");
-            const cookieStore = cookies();
-            const pendingPersona = cookieStore.get("pendingPersona")?.value;
+            const cookieStore = await cookies();
+            const pendingPersona = cookieStore.get("pendingPersona")?.value as "fan" | "organizer" | "volunteer" | "staff" | undefined;
             
             await UserModel.updateOne(
               { email: user.email },

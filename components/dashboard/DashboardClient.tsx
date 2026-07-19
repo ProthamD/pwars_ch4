@@ -51,7 +51,7 @@ const PERSONAS = [
   { id:"staff",     Icon:IcoTool,    label:"Venue Staff",  desc:"Maintenance, sustainability, safety",   color:"#8b5cf6" },
 ];
 
-const QUICK_ACTIONS: Record<string,{Icon:()=>JSX.Element;label:string;href:string}[]> = {
+const QUICK_ACTIONS: Record<string,{Icon:()=>React.ReactNode;label:string;href:string}[]> = {
   fan: [
     { Icon:IcoNav,    label:"Find my seat",        href:"/navigation" },
     { Icon:IcoFood,   label:"Nearest food court",  href:"/assistant"  },
